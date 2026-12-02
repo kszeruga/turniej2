@@ -4,7 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <base href="/">
+  <script>
+    (function () {
+      const path = window.location.pathname;
+      const timerIndex = path.indexOf("/timer/");
+      let baseHref;
+
+      if (timerIndex >= 0) {
+        baseHref = path.slice(0, timerIndex + 1);
+      } else {
+        baseHref = path.slice(0, path.lastIndexOf("/") + 1);
+      }
+
+      const base = document.createElement("base");
+      base.href = baseHref || "/";
+      document.head.appendChild(base);
+    })();
+  </script>
   <title>ekran turniejowy</title>
   <link rel="stylesheet" href="./styles.css">
 </head>

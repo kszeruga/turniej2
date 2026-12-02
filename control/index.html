@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Przekierowanie…</title>
-  <meta http-equiv="refresh" content="0; url=/control.html">
   <script>
     const suffix = window.location.search + window.location.hash;
-    window.location.replace("/control.html" + suffix);
+    const path = window.location.pathname;
+    const marker = "/control";
+    const markerIndex = path.indexOf(marker);
+    const prefix = markerIndex >= 0 ? path.slice(0, markerIndex) : "";
+    window.location.replace(`${prefix}/control.html${suffix}`);
   </script>
 </head>
 <body></body>
