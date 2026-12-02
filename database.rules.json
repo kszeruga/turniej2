@@ -4,6 +4,13 @@
       "state": {
         ".read": true,
         ".write": "auth != null"
+      },
+      "timers": {
+        ".read": true,
+        "$timerId": {
+          ".read": true,
+          ".write": "auth != null"
+        }
       }
     }
   }

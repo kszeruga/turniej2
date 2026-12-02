@@ -37,29 +37,34 @@
       </div>
 
       <section class="panel">
-        <h2>Timer</h2>
-        <div class="timer-preview" id="timerPreview">--:--</div>
-        <form id="durationForm" class="duration-form">
+        <h2>Timery</h2>
+        <form id="createTimerForm" class="stack" style="margin-top:1rem">
+          <label for="newTimerLabel">Nowy timer — nazwa</label>
+          <input id="newTimerLabel" type="text" maxlength="120" placeholder="np. Stół 1" required>
+          <button class="secondary-button" type="submit">Utwórz timer</button>
+        </form>
+        <form id="allTimersForm" class="duration-form" style="margin-top:1rem">
           <div class="field">
-            <label for="durationMinutes">Minuty</label>
-            <input id="durationMinutes" type="number" min="0" max="999" value="5" required>
+            <label for="allDurationMinutes">Wszystkie: minuty</label>
+            <input id="allDurationMinutes" type="number" min="0" max="999" value="5" required>
           </div>
           <div class="field">
-            <label for="durationSeconds">Sekundy</label>
-            <input id="durationSeconds" type="number" min="0" max="59" value="0" required>
+            <label for="allDurationSeconds">Wszystkie: sekundy</label>
+            <input id="allDurationSeconds" type="number" min="0" max="59" value="0" required>
           </div>
-          <button class="secondary-button" type="submit">Ustaw czas</button>
+          <button class="secondary-button" type="submit">Ustaw czas wszystkim</button>
         </form>
         <div class="button-row">
-          <button id="startButton" class="primary-button" type="button">Start / wznów</button>
-          <button id="pauseButton" class="secondary-button" type="button">Pauza</button>
-          <button id="resetButton" class="danger-button" type="button">Reset</button>
+          <button id="allStartButton" class="primary-button" type="button">Start wszystkie</button>
+          <button id="allPauseButton" class="secondary-button" type="button">Pauza wszystkie</button>
+          <button id="allResetButton" class="danger-button" type="button">Reset wszystkie</button>
         </div>
-        <p class="muted small">Czas jest wspólny dla wszystkich ekranów. Po odświeżeniu strony odliczanie będzie kontynuowane.</p>
+        <div id="timersList" class="timers-list" style="margin-top:1rem"></div>
       </section>
 
       <section class="panel">
         <h2>Tytuł i logotypy</h2>
+        <p class="muted small">Te ustawienia są wspólne dla wszystkich timerów.</p>
         <form id="titleForm" class="stack">
           <label for="titleInput">Tytuł wydarzenia</label>
           <input id="titleInput" type="text" maxlength="200">
@@ -81,6 +86,7 @@
 
       <section class="panel">
         <h2>Komunikat na ekranie</h2>
+        <p class="muted small">Te ustawienia są wspólne dla wszystkich timerów.</p>
         <form id="messageForm" class="stack">
           <label for="messageInput">Treść komunikatu</label>
           <textarea id="messageInput" rows="4" maxlength="500" placeholder="Wpisz komunikat dla uczestników…"></textarea>

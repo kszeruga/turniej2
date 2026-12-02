@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/control", "destination": "/control.html" },
+    { "source": "/timer", "destination": "/index.html" },
+    { "source": "/timer/**", "destination": "/index.html" }
+  ]
+}
